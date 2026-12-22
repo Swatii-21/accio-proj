@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import * as auth from './controllers/auth.js';
+import * as matches from './controllers/matches.js';
+import { requireAuth, requireAdmin } from './middleware.js';
+const r = Router();
+r.get('/health', (req, res) => res.json({ status: 'ok' }));
+r.post('/auth/signup', auth.signup);
+r.post('/auth/login', auth.login);
+r.get('/matches', matches.list);
+r.get('/matches/:id/balls', matches.balls);
+r.post('/matches/:id/simulate', requireAuth, requireAdmin, matches.simulate);
+export default r;
