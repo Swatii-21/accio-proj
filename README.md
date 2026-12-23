@@ -1,6 +1,6 @@
 # Krikbuzz Live
 
-Real-time cricket match centre. **Status: Day 1** (auth, roles, ball simulator, REST API, basic React scoreboard).
+Real-time cricket match centre. **Status: Day 2** (Day 1 plus live `/ws?matchId=demo&since=seq` feed, replay, live scoreboard).
 
 ## Setup
 Needs Node 22 and a MongoDB Atlas cluster.
@@ -31,4 +31,7 @@ npm run dev            # http://localhost:5173
 `npm test` in `server`. Set `TEST_MONGODB_URI` to run the database test. It drops the `krikbuzz_test` database only.
 
 ## Pending
-WebSocket feed, predictions, leaderboard, chat, AI features, load test, deployment.
+Predictions, leaderboard, chat, AI features, deployment.
+
+## Load test
+With the server running: `cd server && node scripts/load50.js` (set `WS_URL` for a deployed server).

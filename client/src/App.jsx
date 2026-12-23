@@ -1,30 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, Route, Routes, useNavigate } from 'react-router-dom';
 import { api } from './api.js';
-
-function Scoreboard() {
-  const [match, setMatch] = useState(null);
-  const [error, setError] = useState('');
-  useEffect(() => {
-    const load = () => api.get('/matches')
-      .then((r) => { setMatch(r.data.matches[0]); setError(''); })
-      .catch(() => setError('Cannot reach the server. Retrying.'));
-    load();
-    const id = setInterval(load, 3000);
-    return () => clearInterval(id);
-  }, []);
-  if (error) return <p role="alert">{error}</p>;
-  if (!match) return <p>Loading match…</p>;
-  const batting = match.teams[(match.innings || 1) - 1];
-  const balls = match.legalBalls || 0;
-  return (
-    <section aria-live="polite" className="rounded-lg bg-emerald-900 p-5">
-      <p>{match.teams.join(' vs ')}</p>
-      <p className="text-4xl font-bold">{batting} {match.currentScore || 0}/{match.totalWickets || 0}</p>
-      <p>Overs {Math.floor(balls / 6)}.{balls % 6}, run rate {balls ? (match.currentScore * 6 / balls).toFixed(2) : '0.00'}</p>
-    </section>
-  );
-}
+import Scoreboard from './Scoreboard.jsx';
 
 function Auth() {
   const [signup, setSignup] = useState(false);
