@@ -20,7 +20,7 @@ export default function Scoreboard() {
       <section><h2 className="font-bold">Current over</h2>{chips(over)}</section>
       <section><h2 className="font-bold">Recent balls</h2>{chips(balls.slice(0, 12))}</section>
       <section><h2 className="font-bold">Ball by ball</h2>
-        <ul>{balls.slice(0, 10).map((b) => <li key={b.seq}>{b.over}.{b.ballNumber} {b.bowler} to {b.batter}: {label(b)}</li>)}</ul>
+        <ul>{balls.slice(0, 10).map((b) => <li key={b.seq}>{b.over - 1}.{b.ballNumber} {b.bowler} to {b.batter}: {label(b)}</li>)}</ul>
       </section>
     </div>
   );
