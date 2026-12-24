@@ -29,11 +29,13 @@ async function bowl() {
 }
 
 // The timer and /simulate share this queue, so two balls never get the same seq
-export function nextBall() {
-  const result = queue.then(bowl);
+// Runs a task between two balls, so a lock check cannot race a delivery
+export const exclusive = (task) => {
+  const result = queue.then(() => task(state));
   queue = result.catch(() => {});
   return result;
-}
+};
+export const nextBall = () => exclusive(bowl);
 
 export function startEngine(ms) {
   const tick = async () => {

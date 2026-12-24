@@ -12,7 +12,11 @@ const toEvent = ({ _id, stateAfter: s, ...ball }) => ({
 });
 
 export function attachWsHub(server) {
-  const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1024 });
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 1024 });
+  server.on('upgrade', (req, socket, head) => {
+    if (new URL(req.url, 'http://x').pathname === '/ws')
+      wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req));
+  });
   const rooms = new Map(); // matchId -> Set of clients
 
   const send = (c, event, data = JSON.stringify(event)) => {

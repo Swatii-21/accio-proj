@@ -3,7 +3,7 @@ const player = (team, i) => `${team.split(' ')[0]} Player ${i + 1}`;
 
 export const newInnings = (cycle = 1, innings = 1, target = null) => ({
   cycle, innings, target, runs: 0, wickets: 0, legalBalls: 0,
-  striker: 0, nonStriker: 1, complete: false,
+  striker: 0, nonStriker: 1, complete: false, overStarted: false,
 });
 
 // outcome: { bat, extras, extraType, wicket, ran }
@@ -27,6 +27,7 @@ export function applyBall(prev, o) {
     s.striker = Math.min(s.wickets + 1, 10);
   } else if (o.ran % 2) [s.striker, s.nonStriker] = [s.nonStriker, s.striker];
   if (isLegal && s.legalBalls % 6 === 0) [s.striker, s.nonStriker] = [s.nonStriker, s.striker];
+  s.overStarted = !(isLegal && s.legalBalls % 6 === 0);
   s.complete = s.wickets >= 10 || s.legalBalls >= 120 || (s.target !== null && s.runs >= s.target);
   s.runRate = s.legalBalls ? Number((s.runs * 6 / s.legalBalls).toFixed(2)) : 0;
   return { state: s, ball };

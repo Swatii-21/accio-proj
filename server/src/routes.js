@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import * as fan from './controllers/fan.js';
 import * as auth from './controllers/auth.js';
 import * as matches from './controllers/matches.js';
 import { requireAuth, requireAdmin } from './middleware.js';
@@ -9,4 +10,8 @@ r.post('/auth/login', auth.login);
 r.get('/matches', matches.list);
 r.get('/matches/:id/balls', matches.balls);
 r.post('/matches/:id/simulate', requireAuth, requireAdmin, matches.simulate);
+r.post('/matches/:id/predictions', requireAuth, fan.predict);
+r.get('/matches/:id/leaderboard', fan.board);
+r.get('/matches/:id/chat', fan.history);
+r.post('/matches/:id/chat', requireAuth, fan.chat);
 export default r;
